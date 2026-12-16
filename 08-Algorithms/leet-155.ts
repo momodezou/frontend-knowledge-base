@@ -8,45 +8,25 @@
 // int top() 获取堆栈顶部的元素。
 // int getMin() 获取堆栈中的最小元素。
 
+class MinStack {
+    stack: number[][]
+    constructor() {
+        this.stack = [[0, Infinity]]
+    }
 
-var MinStack = function () {
-    this.stack = [[0, Infinity]]
-};
+    push(value: number): void {
+        this.stack.push([value, Math.min(value, this.getMin())])
+    }
 
-/** 
- * @param {number} value
- * @return {void}
- */
-MinStack.prototype.push = function (value) {
-    this.stack.push([value, Math.min(value)], this.getMin())
-};
+    pop(): void {
+        this.stack.pop()
+    }
 
-/**
- * @return {void}
- */
-MinStack.prototype.pop = function () {
-    this.stack.pop()
-};
+    top(): number {
+        return this.stack[this.stack.length - 1][0]
+    }
 
-/**
- * @return {number}
- */
-MinStack.prototype.top = function () {
-    this.stack[this.stack.length - 1][0]
-};
-
-/**
- * @return {number}
- */
-MinStack.prototype.getMin = function () {
-    return this.stack[this.stack.length - 1][1]
-};
-
-/** 
- * Your MinStack object will be instantiated and called as such:
- * var obj = new MinStack()
- * obj.push(value)
- * obj.pop()
- * var param_3 = obj.top()
- * var param_4 = obj.getMin()
- */
+    getMin(): number {
+        return this.stack[this.stack.length - 1][1]
+    }
+}
