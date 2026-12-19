@@ -8,7 +8,7 @@ function climbStairs(n: number): number {
   for (let i = 2; i < n; i++) {
     arr[i] = arr[i - 1] + arr[i - 2]
   }
-  return arr[n-1]
+  return arr[n - 1]
 };
 
 console.log(climbStairs(44));
