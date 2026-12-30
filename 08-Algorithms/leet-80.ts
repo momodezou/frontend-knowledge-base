@@ -3,18 +3,12 @@
 // 将最终结果放入 nums 的前 k 个位置后，返回 k。
 // 不要 为另一个数组分配额外空间。你必须使用 O(1) 的额外内存，通过 原地 修改输入数组 来完成此操作。
 
-var removeDuplicates = function (nums: number[]) {
-  const n = nums.length;
-  if (n <= 2) {
-    return n;
-  }
-  let slow = 2, fast = 2;
-  while (fast < n) {
-    if (nums[slow - 2] !== nums[fast]) {
-      nums[slow] = nums[fast];
-      ++slow;
+var removeDuplicates = function(nums) {
+    let stackSize = 2; // 栈的大小，前两个元素默认保留
+    for (let i = 2; i < nums.length; i++) {
+        if (nums[i] !== nums[stackSize - 2]) { // 和栈顶下方的元素比较
+            nums[stackSize++] = nums[i]; // 入栈
+        }
     }
-    ++fast;
-  }
-  return slow;
+    return Math.min(stackSize, nums.length);
 };
